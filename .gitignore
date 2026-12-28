@@ -38,4 +38,4 @@ build/
 build-*/
 *.pro.user
 CMakeLists.txt.user
-site/
+site/itch_build
