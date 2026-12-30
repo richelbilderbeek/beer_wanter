@@ -17,8 +17,10 @@ from playwright.sync_api import sync_playwright
 
 START_TIMEOUT_SECS = 60
 N_BEERS = 5
-# How well the image of the beer is recognized, at most 1.0
-MIN_MATCH = 0.9
+# How well the image of the beer is recognized, at most 1.0.
+# This is 0.8 when the cursor, that the game draws, is on top of the beer
+# and 0.2 when there is no beer
+MIN_MATCH = 0.6
 # The number of beers is written in the top left of the game
 TEXT_SIZE = (200, 30)
 
@@ -46,6 +48,7 @@ def main():
             found = cv2.matchTemplate(screenshot(), picture,
                                       cv2.TM_CCOEFF_NORMED)
             _, match, _, (left, top) = cv2.minMaxLoc(found)
+            print(f"Best match with the beer: {match:.2f}")
             if match < MIN_MATCH:
                 return None
             return left + width // 2, top + height // 2
