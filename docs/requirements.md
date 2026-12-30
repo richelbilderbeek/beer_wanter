@@ -50,7 +50,7 @@ The requirements of these requirements.
 | R4.2 | When the player leaves the game, the menu is shown again | Done | [1](https://github.com/richelbilderbeek/beer_wanter/blob/main/beer_wanter_test.cpp#L488) |
 | R4.3 | 'About' shows the version of the game, its history and its license | Done | [1](https://github.com/richelbilderbeek/beer_wanter/blob/main/beer_wanter_test.cpp#L502) |
 | R4.4 | The background of the game is yellow at the start, and slowly changes color | Done | [1](https://github.com/richelbilderbeek/beer_wanter/blob/main/beer_wanter_test.cpp#L520), [2](screenshots/game.png) |
-| R4.5 | The window of the game has a fixed size of 520 x 520 pixels | Done | [1](https://github.com/richelbilderbeek/beer_wanter/blob/main/beer_wanter_test.cpp#L542) |
+| R4.5 | The window of the game has a fixed size of 520 x 520 pixels, or smaller when the screen is smaller | Done | [1](https://github.com/richelbilderbeek/beer_wanter/blob/main/beer_wanter_test.cpp#L542) |
 | R4.6 | In the desktop version, the title of the window shows how many beers the player has gotten | Done | [1](https://github.com/richelbilderbeek/beer_wanter/blob/main/beer_wanter_test.cpp#L551), [2](screenshots/game.png) |
 | R4.7 | In the browser version, which has no title of the window, the screen of the game shows how many beers the player has gotten | Done | [1](https://github.com/richelbilderbeek/beer_wanter/blob/main/beer_wanter_test.cpp#L562) |
 | R4.8 | The image of the beer is AI generated, to prevent copyright issues | Done | [1](https://github.com/richelbilderbeek/beer_wanter/blob/main/beer_wanter_test.cpp#L570), [2](screenshots/game.png) |

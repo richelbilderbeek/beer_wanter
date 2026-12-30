@@ -539,7 +539,7 @@ private slots:
     QVERIFY(colors.size() > 5);
   }
 
-  /// Tests R4.5: The window of the game has a fixed size of 520 x 520 pixels
+  /// Tests R4.5: The window of the game has a fixed size of 520 x 520 pixels, or smaller when the screen is smaller
   void window_has_a_fixed_size()
   {
     QtBeerWanterMainDialog d;
