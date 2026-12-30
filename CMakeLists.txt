@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(BeerWanter VERSION 9.0 LANGUAGES CXX)
+project(BeerWanter VERSION 9.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,7 +11,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-if(NOT EMSCRIPTEN)
+if(NOT EMSCRIPTEN AND NOT MSVC)
   add_compile_options(-Wall -Wextra -Werror)
 endif()
 
@@ -22,9 +22,7 @@ set(BEERWANTER_LOGIC_SOURCES
   beerwantermenudialog.h
 )
 
-# The game. It is called 'Desktop' for historical reasons:
-# this is also the target that is built for WebAssembly
-qt_add_executable(BeerWanterDesktop
+set(BEERWANTER_GUI_SOURCES
   ${BEERWANTER_LOGIC_SOURCES}
   BeerWanter.qrc
   qtbeerwanteraboutdialog.cpp
@@ -37,6 +35,12 @@ qt_add_executable(BeerWanterDesktop
   qtbeerwantermenudialog.ui
   qtbeerwanterwidget.cpp
   qtbeerwanterwidget.h
+)
+
+# The game. It is called 'Desktop' for historical reasons:
+# this is also the target that is built for WebAssembly
+qt_add_executable(BeerWanterDesktop
+  ${BEERWANTER_GUI_SOURCES}
   qtmain.cpp
 )
 target_link_libraries(BeerWanterDesktop PRIVATE Qt6::Core Qt6::Gui Qt6::Widgets)
@@ -65,8 +69,11 @@ add_executable(BeerWanterConsole
 )
 
 # Tests
+include(CTest)
+if(NOT BUILD_TESTING)
+  return()
+endif()
 find_package(Boost REQUIRED COMPONENTS unit_test_framework)
-enable_testing()
 add_executable(BeerWanterConsoleTest
   ${BEERWANTER_LOGIC_SOURCES}
   BeerWanter.qrc
@@ -79,3 +86,20 @@ target_link_libraries(BeerWanterConsoleTest PRIVATE
   Qt6::Core
 )
 add_test(NAME BeerWanterConsoleTest COMMAND BeerWanterConsoleTest)
+
+# The test of each requirement in docs/requirements.md
+find_package(Qt6 6.4 REQUIRED COMPONENTS Test)
+qt_add_executable(BeerWanterRequirementsTest
+  ${BEERWANTER_GUI_SOURCES}
+  beer_wanter_test.cpp
+)
+target_link_libraries(BeerWanterRequirementsTest PRIVATE
+  Qt6::Core
+  Qt6::Gui
+  Qt6::Test
+  Qt6::Widgets
+)
+add_test(NAME BeerWanterRequirementsTest COMMAND BeerWanterRequirementsTest)
+set_tests_properties(BeerWanterRequirementsTest PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+)

@@ -1,0 +1,110 @@
+/* The theme of the website matches the theme of the game:
+   the yellow gradient of the menu, with the beer of the game */
+
+:root {
+  --md-primary-fg-color: #ffd800;
+  --md-primary-fg-color--light: #ffff00;
+  --md-primary-fg-color--dark: #ffc500;
+  --md-primary-bg-color: #000;
+  --md-primary-bg-color--light: #000000b3;
+  --md-accent-fg-color: #b3121f;
+}
+
+/* The header is the menu of the game */
+.md-header {
+  background: linear-gradient(to bottom right, #ffff00, #ffc500);
+  color: #000;
+  border-bottom: 0.15rem solid #b3121f;
+}
+
+.md-footer,
+.md-footer-meta {
+  background: linear-gradient(to bottom right, #ffe200, #ffc500);
+  color: #000;
+}
+
+.md-footer-meta {
+  background: #ffc500;
+}
+
+.md-footer__link,
+.md-footer__direction,
+.md-footer-meta.md-typeset a,
+.md-copyright,
+.md-copyright a,
+.md-copyright__highlight {
+  color: #000 !important;
+}
+
+/* Yellow text cannot be read on a white page */
+.md-nav__item .md-nav__link--active,
+.md-nav__item .md-nav__link--active code,
+.md-nav__link:is(:focus, :hover) {
+  color: #b3121f;
+}
+
+/* The page title has a beer. As in the game, it shakes when you point at it */
+.md-typeset h1 {
+  position: relative;
+  color: #222;
+  min-height: 3.2rem;
+  padding: 0.8rem 0 0 1.9rem;
+}
+
+.md-typeset h1::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.25rem;
+  height: 3.2rem;
+  background: url("../PicBeer.png") no-repeat center / contain;
+}
+
+@keyframes shake {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(3px, -2px); }
+  60% { transform: translate(-1px, 3px); }
+  80% { transform: translate(2px, 1px); }
+  100% { transform: translate(-3px, -1px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .md-typeset h1:hover::before {
+    animation: shake 0.2s linear infinite;
+  }
+}
+
+.md-typeset h2 {
+  border-bottom: 0.15rem solid #ffc500;
+}
+
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button) {
+  color: #b3121f;
+}
+
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button):hover {
+  color: #222;
+}
+
+/* Lists have beers as bullets */
+.md-typeset ul:not([class]) > li {
+  list-style: none;
+  position: relative;
+}
+
+.md-typeset ul:not([class]) > li::before {
+  content: "";
+  position: absolute;
+  left: -0.9rem;
+  top: 0.05em;
+  width: 0.5rem;
+  height: 1.4em;
+  background: url("../PicBeer.png") no-repeat center / contain;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: #ffd800;
+  color: #000;
+}

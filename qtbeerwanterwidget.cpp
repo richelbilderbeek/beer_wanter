@@ -1,7 +1,6 @@
 #include "qtbeerwanterwidget.h"
 
 #include <algorithm>
-#include <cassert>
 #include <cstdlib>
 
 #include <QCursor>
@@ -22,8 +21,6 @@ ribi::QtBeerWanterWidget::QtBeerWanterWidget(QWidget *parent)
     m_sprite(BeerWanterMainDialog::GetResourceFilename().c_str()),
     m_timer{}
 {
-  assert(!m_sprite.isNull());
-
   setMouseTracking(true);
 
   const QSize screen = QGuiApplication::primaryScreen()->size();
@@ -58,7 +55,6 @@ const ribi::BeerWanterMainDialog * ribi::QtBeerWanterWidget::GetBeerWanter() con
 
 void ribi::QtBeerWanterWidget::mouseMoveEvent(QMouseEvent * event)
 {
-  assert(event);
   const QPoint cursor = event->position().toPoint() + m_cursor_offset;
   m_dialog->SetCursorPos(cursor.x(), cursor.y());
   update();
@@ -66,8 +62,7 @@ void ribi::QtBeerWanterWidget::mouseMoveEvent(QMouseEvent * event)
 
 void ribi::QtBeerWanterWidget::mousePressEvent(QMouseEvent * event)
 {
-  assert(event);
-  Q_UNUSED(event) //Only used by the WebAssembly build, and assert
+  Q_UNUSED(event) //Only used by the WebAssembly build
   #ifdef Q_OS_WASM
   //A touch screen has no mouse moves before a press
   const QPoint cursor = event->position().toPoint() + m_cursor_offset;

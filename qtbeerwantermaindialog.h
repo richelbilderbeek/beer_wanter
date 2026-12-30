@@ -22,6 +22,8 @@ along with this program.If not, see <http://www.gnu.org/licenses/>.
 #ifndef QTBEERWANTERMAINDIALOG_H
 #define QTBEERWANTERMAINDIALOG_H
 
+#include <memory>
+
 #include <QDialog>
 
 namespace Ui {
@@ -42,7 +44,7 @@ public:
   QtBeerWanterMainDialog& operator=(const QtBeerWanterMainDialog&) = delete;
   ~QtBeerWanterMainDialog() noexcept;
 private:
-  Ui::QtBeerWanterMainDialog *ui;
+  std::unique_ptr<Ui::QtBeerWanterMainDialog> ui;
   QtBeerWanterWidget * m_widget;
 
 private slots:

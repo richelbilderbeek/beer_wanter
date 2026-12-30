@@ -7,8 +7,8 @@
 
 ribi::QtBeerWanterMainDialog::QtBeerWanterMainDialog(QWidget *parent)
   : QDialog(parent),
-    ui(new Ui::QtBeerWanterMainDialog),
-    m_widget(new QtBeerWanterWidget)
+    ui(std::make_unique<Ui::QtBeerWanterMainDialog>()),
+    m_widget(std::make_unique<QtBeerWanterWidget>().release()) //Owned by the layout
 {
   ui->setupUi(this);
   #ifdef Q_OS_WASM
@@ -33,10 +33,8 @@ ribi::QtBeerWanterMainDialog::QtBeerWanterMainDialog(QWidget *parent)
   );
 }
 
-ribi::QtBeerWanterMainDialog::~QtBeerWanterMainDialog() noexcept
-{
-  delete ui;
-}
+//Defined here, as only here the complete type of the user interface is known
+ribi::QtBeerWanterMainDialog::~QtBeerWanterMainDialog() noexcept = default;
 
 void ribi::QtBeerWanterMainDialog::ChangeTitle(const QString& title)
 {

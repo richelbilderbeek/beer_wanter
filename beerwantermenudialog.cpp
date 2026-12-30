@@ -50,7 +50,7 @@ std::string ribi::BeerWanterMenuDialog::GetAboutText() const
 
 std::string ribi::BeerWanterMenuDialog::GetVersion() const noexcept
 {
-  return "9.0";
+  return "9.1";
 }
 
 std::vector<std::string>
@@ -91,5 +91,7 @@ ribi::BeerWanterMenuDialog::GetVersionHistory() const
     "2026-11-05: version 9.0: port to Qt6 and CMake, removed dependencies on "
       "RibiClasses and Boost for the game itself, added WebAssembly build "
       "that can be played in a browser",
+    "2026-12-30: version 9.1: new image of the beer, that is AI generated, "
+      "added Windows version and Debian package",
   };
 }

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Beer Wanter
+GenericName=Beer clicking game
+Comment=Click on the beer, if you can!
+Exec=/usr/games/beer_wanter
+Icon=beer-wanter
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=beer;click;mouse;

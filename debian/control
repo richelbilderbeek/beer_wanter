@@ -1,0 +1,20 @@
+Source: beer-wanter
+Section: games
+Priority: optional
+Maintainer: Richèl Bilderbeek <richel@richelbilderbeek.nl>
+Build-Depends: debhelper-compat (= 13), cmake, libgl-dev, qt6-base-dev
+Standards-Version: 4.6.2
+Homepage: https://richelbilderbeek.github.io/beer_wanter/
+Vcs-Git: https://github.com/richelbilderbeek/beer_wanter.git
+Vcs-Browser: https://github.com/richelbilderbeek/beer_wanter
+Rules-Requires-Root: no
+
+Package: beer-wanter
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: qt6-qpa-plugins, qt6-wayland
+Description: game in which you have to click on a beer
+ Click on the beer with the mouse to get it.
+ .
+ The more beers you have gotten, the harder it becomes to get the next one:
+ the mouse cursor and the window start to shake.

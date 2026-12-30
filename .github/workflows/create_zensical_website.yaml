@@ -33,15 +33,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
-      - run: pip install zensical
-      - run: zensical build --clean --strict
-      - name: Add the game to the website
+      - name: Add the browser version
         uses: actions/download-artifact@v4
         with:
           name: BeerWanter-wasm
-          path: site/game
+          path: docs/game
           github-token: ${{ github.token }}
           run-id: ${{ github.event.workflow_run.id }}
+      - name: Add the Debian version
+        uses: actions/download-artifact@v4
+        with:
+          name: beer_wanter_debian
+          path: docs
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: Get the Windows version
+        uses: actions/download-artifact@v4
+        with:
+          name: beer_wanter_windows
+          path: beer_wanter_windows
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - run: zip -r docs/beer_wanter_windows.zip beer_wanter_windows
+      - run: pip install zensical
+      - run: zensical build --clean --strict
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

@@ -6,7 +6,7 @@
 [![check_links](https://github.com/richelbilderbeek/beer_wanter/actions/workflows/check_links.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/beer_wanter/actions/workflows/check_links.yaml)
 [![Check markdown](https://github.com/richelbilderbeek/beer_wanter/actions/workflows/check_markdown.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/beer_wanter/actions/workflows/check_markdown.yaml)
 [![Check spelling](https://github.com/richelbilderbeek/beer_wanter/actions/workflows/check_spelling.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/beer_wanter/actions/workflows/check_spelling.yaml)
-[![codecov](https://codecov.io/gh/richelbilderbeek/beer_wanter/branch/main/graph/badge.svg)](https://codecov.io/gh/richelbilderbeek/beer_wanter)
+[![codecov](https://codecov.io/gh/richelbilderbeek/beer_wanter/branch/main/graph/badge.svg)](https://app.codecov.io/gh/richelbilderbeek/beer_wanter/tree/main)
 [![Create Zensical website](https://github.com/richelbilderbeek/beer_wanter/actions/workflows/create_zensical_website.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/beer_wanter/actions/workflows/create_zensical_website.yaml)
 
 <!-- markdownlint-enable MD013 -->
@@ -15,15 +15,17 @@
 
 [Play it in your browser](https://richelbilderbeek.github.io/beer_wanter/play/).
 
-![BeerWanter menu v7.4](docs/screenshots/BeerWanterMenu_7_4.png)
+![The menu of Beer Wanter](docs/screenshots/menu.png)
 
-![BeerWanter v7.4](docs/screenshots/BeerWanter_7_4.png)
+![Beer Wanter](docs/screenshots/game.png)
 
 ## Building
 
 The [build workflow](.github/workflows/build.yml) produces a Linux version
-(artifact `BeerWanter-linux-x86_64`) and a WebAssembly version
-(artifact `BeerWanter-wasm`), and puts the game on the website.
+(artifact `BeerWanter-linux-x86_64`), a Debian package
+(artifact `beer_wanter_debian`), a Windows version
+(artifact `beer_wanter_windows`) and a WebAssembly version
+(artifact `BeerWanter-wasm`). The last three are put on the website.
 
 Desktop, which needs Qt6 and Boost.Test:
 
@@ -32,6 +34,13 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ctest --test-dir build
 build/BeerWanterDesktop
+```
+
+To build the Debian package, on Debian or Ubuntu:
+
+```bash
+sudo apt install build-essential cmake debhelper libgl-dev qt6-base-dev
+dpkg-buildpackage --build=binary --no-sign
 ```
 
 WebAssembly, which needs Qt6 for WebAssembly, the desktop Qt6 of the same

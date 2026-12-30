@@ -11,6 +11,7 @@ on:
       - "**.qrc"
       - "**.ui"
       - CMakeLists.txt
+      - docs/requirements.md
   pull_request:
     paths:
       - .github/workflows/check_build.yaml
@@ -19,6 +20,7 @@ on:
       - "**.qrc"
       - "**.ui"
       - CMakeLists.txt
+      - docs/requirements.md
   workflow_dispatch:
 
 jobs:
@@ -30,7 +32,7 @@ jobs:
       - name: Install Qt and other dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y qt6-base-dev libgl1-mesa-dev libboost-test-dev
+          sudo apt-get install -y qt6-base-dev libgl1-mesa-dev libboost-test-dev openbox wmctrl xauth xvfb
 
       - name: Build the game and the tests, with code coverage
         run: |
@@ -42,13 +44,24 @@ jobs:
           QT_QPA_PLATFORM: offscreen
         run: ctest --test-dir build --output-on-failure
 
+      # The tests do not use the main functions: run the programs themselves
+      - name: Run the console version
+        run: build/BeerWanterConsole
+
+      - name: Start the game and close its window, after which it must stop normally
+        run: xvfb-run --auto-servernum ./scripts/start_and_close_game.sh build/BeerWanterDesktop "BeerWanter"
+
+      # Exclude the branches that the compiler adds for when a library throws
+      # an exception, for example when out of memory: tests cannot cause these
       - name: Measure code coverage, fail if below 100%
         run: |
           pip install gcovr
-          gcovr --root . --exclude 'build/.*' --exclude '.*_test\.cpp' --exclude '.*\.moc' --exclude-noncode-lines --exclude '(.*/)?qt[^/]*\.cpp' --exclude '(.*/)?main\.cpp' --print-summary --xml coverage.xml --fail-under-line 100
+          gcovr --root . --exclude 'build/.*' --exclude '.*_test\.cpp' --exclude '.*\.moc' --exclude-noncode-lines --exclude-throw-branches --print-summary --xml coverage.xml --fail-under-line 100 --fail-under-branch 100
 
+      # 'main' and 'develop' are at the same commit and Codecov puts a commit
+      # at only one branch: do not upload for 'develop', so that it is 'main'
       - name: Upload code coverage to Codecov
-        if: always()
+        if: always() && github.ref_name != 'develop'
         uses: codecov/codecov-action@v5
         with:
           files: coverage.xml

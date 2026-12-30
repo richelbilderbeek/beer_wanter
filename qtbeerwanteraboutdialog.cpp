@@ -21,6 +21,8 @@ along with this program.If not, see <http://www.gnu.org/licenses/>.
 //---------------------------------------------------------------------------
 #include "qtbeerwanteraboutdialog.h"
 
+#include <memory>
+
 #include <QDialogButtonBox>
 #include <QPlainTextEdit>
 #include <QVBoxLayout>
@@ -32,15 +34,17 @@ ribi::QtBeerWanterAboutDialog::QtBeerWanterAboutDialog(QWidget *parent)
 {
   setWindowTitle("About BeerWanter");
 
-  auto * const text = new QPlainTextEdit(
+  auto text = std::make_unique<QPlainTextEdit>(
     QString::fromStdString(BeerWanterMenuDialog().GetAboutText())
   );
   text->setReadOnly(true);
 
-  auto * const buttons = new QDialogButtonBox(QDialogButtonBox::Close);
-  connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+  auto buttons = std::make_unique<QDialogButtonBox>(QDialogButtonBox::Close);
+  connect(buttons.get(), &QDialogButtonBox::rejected, this, &QDialog::reject);
 
-  auto * const layout = new QVBoxLayout(this);
-  layout->addWidget(text);
-  layout->addWidget(buttons);
+  //This dialog becomes the owner of all
+  auto layout = std::make_unique<QVBoxLayout>();
+  layout->addWidget(text.release());
+  layout->addWidget(buttons.release());
+  setLayout(layout.release());
 }

@@ -39,3 +39,16 @@ build-*/
 *.pro.user
 CMakeLists.txt.user
 site/itch_build
+
+# Generated when building the website
+/docs/beer_wanter.deb
+/docs/beer_wanter_windows.zip
+/docs/game/
+/site/
+
+# Generated when building the Debian package
+/debian/.debhelper/
+/debian/beer-wanter/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars

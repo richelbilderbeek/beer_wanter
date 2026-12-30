@@ -9,6 +9,12 @@
   ],
   "ignorePatterns": [
     {
+      "pattern": "^https://richelbilderbeek.github.io/beer_wanter/beer_wanter.deb$"
+    },
+    {
+      "pattern": "^https://richelbilderbeek.github.io/beer_wanter/beer_wanter_windows.zip$"
+    },
+    {
       "pattern": "github/workspace/docs/software/overview$"
     },
     {

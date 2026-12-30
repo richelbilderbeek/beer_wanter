@@ -22,6 +22,8 @@ along with this program.If not, see <http://www.gnu.org/licenses/>.
 #ifndef QTBEERWANTERMENUDIALOG_H
 #define QTBEERWANTERMENUDIALOG_H
 
+#include <memory>
+
 #include <QDialog>
 
 namespace Ui {
@@ -50,12 +52,12 @@ private slots:
   void on_button_quit_clicked();
 
 private:
-  Ui::QtBeerWanterMenuDialog *ui;
+  std::unique_ptr<Ui::QtBeerWanterMenuDialog> ui;
 
   ///Hide this dialog and show the child, until the child is closed.
   ///Does not use a nested event loop (that is, QDialog::exec),
   ///as a browser cannot run these
-  void ShowChild(QDialog * const dialog);
+  void ShowChild(std::unique_ptr<QDialog> dialog);
 };
 
 } //~namespace ribi
